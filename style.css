@@ -5,20 +5,17 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
   font-family: "Baloo 2", cursive;
   text-align: center;
+  overflow-y: auto;
   overflow-x: hidden;
   height: 100vh; /* Mengunci tinggi tepat sesuai layar */
   background: #fff0f3; /* Pink lebih soft */
   display: flex;
-  overflow: hidden; /* Mencegah scrollbar muncul saat transisi */
   flex-direction: column;
   align-items: center;
   /* INI KUNCINYA: Membuat semua konten tepat di tengah layar */
   display: flex;
-  justify-content: center;
-  align-items: center;
 }
 /* Container tambahan untuk memastikan konten tetap rapi di tengah */
 
