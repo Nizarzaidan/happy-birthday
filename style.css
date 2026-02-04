@@ -1,0 +1,629 @@
+/* === GLOBAL SETUP === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Baloo 2", cursive;
+  text-align: center;
+  overflow-x: hidden;
+  height: 100vh; /* Mengunci tinggi tepat sesuai layar */
+  background: #fff0f3; /* Pink lebih soft */
+  display: flex;
+  overflow: hidden; /* Mencegah scrollbar muncul saat transisi */
+  flex-direction: column;
+  align-items: center;
+  /* INI KUNCINYA: Membuat semua konten tepat di tengah layar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* Container tambahan untuk memastikan konten tetap rapi di tengah */
+
+/* === LOCK SCREEN (Glassmorphism) === */
+.lock {
+  /* margin-top: 25vh; */
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+}
+
+.lock h2 {
+  color: #ff4d6d;
+  margin-bottom: 20px;
+}
+
+.lock input {
+  padding: 15px;
+  border-radius: 20px;
+  border: none;
+  width: 250px;
+  font-size: 18px;
+  text-align: center;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+  outline: none;
+}
+
+.lock button {
+  padding: 12px 35px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(45deg, #ff758f, #ff4d6d);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+.lock button:hover {
+  transform: scale(1.05);
+}
+
+/* === STICKERS === */
+.sticker {
+  position: absolute;
+  font-size: 50px;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+  animation: floatUp 12s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* === MAIN CARD (Lucu & Estetik) === */
+.card {
+  position: absolute;
+  background: white;
+  padding: 50px 40px;
+  border-radius: 40px;
+  width: 90%;
+  max-width: 850px;
+  margin: 60px auto;
+  box-shadow: 0 20px 60px rgba(255, 182, 193, 0.4);
+  border: 8px solid #ffe5ec;
+}
+
+.card h1 {
+  color: #ff4d6d;
+  font-size: 35px;
+  margin-bottom: 5px;
+}
+.card h2 {
+  color: #ff8fa3;
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.card-content {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.main-photo {
+  width: 40%;
+  border-radius: 30px;
+  border: 5px solid #fff0f3;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.typing-box {
+  flex: 1;
+  background: #fffafb;
+  padding: 20px;
+  border-radius: 20px;
+  height: 350px;
+  overflow-y: auto;
+  border: 1px dashed #ffb3c1;
+}
+
+#typing-text {
+  color: #594145;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* === CORNER PHOTOS (Animasi Pop-Up) === */
+.corner-photos img {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border: 6px solid white;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.corner-photos img.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Posisi & Rotasi Spesifik */
+.corner-photos img:nth-child(1) {
+  top: -40px;
+  left: -50px;
+  transform: scale(0) rotate(-15deg);
+}
+.corner-photos img:nth-child(1).show {
+  transform: scale(1) rotate(-15deg);
+}
+
+.corner-photos img:nth-child(2) {
+  top: -40px;
+  right: -50px;
+  transform: scale(0) rotate(15deg);
+}
+.corner-photos img:nth-child(2).show {
+  transform: scale(1) rotate(15deg);
+}
+
+.corner-photos img:nth-child(3) {
+  bottom: -40px;
+  left: -50px;
+  transform: scale(0) rotate(10deg);
+}
+.corner-photos img:nth-child(3).show {
+  transform: scale(1) rotate(10deg);
+}
+
+.corner-photos img:nth-child(4) {
+  bottom: -40px;
+  right: -50px;
+  transform: scale(0) rotate(-10deg);
+}
+.corner-photos img:nth-child(4).show {
+  transform: scale(1) rotate(-10deg);
+}
+
+/* === MOBILE OPTIMIZATION === */
+@media (max-width: 768px) {
+  .card-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .main-photo {
+    width: 100%;
+  }
+  .corner-photos img {
+    width: 90px;
+    height: 90px;
+  }
+  .corner-photos img:nth-child(1) {
+    top: -20px;
+    left: -10px;
+  }
+  .corner-photos img:nth-child(2) {
+    top: -20px;
+    right: -10px;
+  }
+  .corner-photos img:nth-child(3) {
+    bottom: -20px;
+    left: -10px;
+  }
+  .corner-photos img:nth-child(4) {
+    bottom: -20px;
+    right: -10px;
+  }
+}
+/* === ENVELOPE STYLES === */
+.envelope-wrapper {
+  /* margin-top: 15vh; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1000px;
+  animation: pop 0.8s ease;
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background: #ffb3c1;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 100px solid #ffccd5;
+  border-radius: 15px 15px 0 0;
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+.letter {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 270px;
+  height: 150px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  z-index: 1;
+  transition: transform 0.6s ease;
+}
+
+.letter h3 {
+  color: #ff4d6d;
+  font-size: 18px;
+  margin: 0;
+}
+.letter p {
+  color: #555;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* Tombol Bulat Segel */
+.seal-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: white;
+  border: 4px solid #ff4d6d;
+  border-radius: 50%;
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.seal-button:hover {
+  transform: translate(-50%, -50%) scale(1.1) rotate(10deg);
+}
+
+.hint-envelope {
+  margin-top: 25px;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+/* Animasi Buka */
+.envelope.open::before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open .letter {
+  transform: translate(-50%, -100px);
+}
+/* Update atau pastikan bagian ini ada di style.css kamu */
+
+.hidden {
+  display: none !important;
+}
+
+/* Pastikan cake-container memiliki lebar yang benar agar tidak geser */
+.cake-container {
+  position: relative;
+  width: 260px; /* Diperbaiki dari 660px ke 260px agar center */
+  height: 330px;
+  margin: 40px auto;
+}
+
+/* Tambahkan sedikit transisi agar perpindahan antar tahap halus */
+.envelope-wrapper,
+.cake-container,
+.card {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === CAKE CONTAINER === */
+.cake-container {
+  position: relative;
+  width: 260px;
+  height: 330px;
+  margin: 40px auto;
+  z-index: 10;
+}
+
+/* === LAYER KUE === */
+.cake {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 20px;
+  /* Posisi awal di atas (nanti turun lewat JS) */
+  top: -300px;
+  transition: 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Layer Bawah (Pink Tua) */
+.bottom {
+  width: 250px;
+  height: 90px;
+  background: linear-gradient(#ff8fa3, #ff4d6d);
+  z-index: 1;
+}
+
+/* Layer Tengah (Pink Cream) */
+.middle {
+  width: 190px;
+  height: 80px;
+  background: linear-gradient(#ffb3c1, #ff8fa3);
+  z-index: 2;
+}
+
+/* Layer Atas (Cream Putih) */
+.top {
+  width: 130px;
+  height: 70px;
+  background: linear-gradient(#fff0f3, #ffccd5);
+  z-index: 3;
+}
+
+/* === LILIN === */
+.candle {
+  position: absolute;
+  width: 12px;
+  height: 45px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 5px,
+    #ff4d6d 5px,
+    #ff4d6d 10px
+  );
+  left: 50%;
+  transform: translateX(-50%);
+  top: -300px;
+  border-radius: 5px;
+  transition: 1s ease-out;
+  z-index: 4;
+}
+
+/* Api Lilin */
+.flame {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 20px;
+  background: radial-gradient(circle, #ffd700, #ff4500);
+  border-radius: 50% 50% 20% 20%;
+  animation: flicker 0.2s infinite alternate;
+  box-shadow: 0 0 15px #ff4500;
+}
+
+@keyframes flicker {
+  from {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateX(-50%) scale(1.2);
+    opacity: 1;
+  }
+}
+
+.hint {
+  position: absolute;
+  bottom: -40px;
+  width: 100%;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+.step-button {
+  margin-top: 40vh;
+  text-align: center;
+}
+/* === CAKE WARNA WARNI LUCU === */
+.bottom {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.middle {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+.top {
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+}
+
+/* sprinkle effect */
+.cake::after {
+  content: "✨ 🍬 ✨ 🍭 ✨";
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* === TOMBOL DI BAWAH KUE === */
+.cake-btn {
+  margin-top: 280px;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  color: white;
+  font-size: 18px;
+  font-family: "Baloo 2", cursive;
+  cursor: pointer;
+  animation: bounce 1.4s infinite;
+  box-shadow: 0 10px 20px rgba(255, 20, 147, 0.4);
+}
+/* === ENVELOPE REDESIGN === */
+/* === ENVELOPE REDESIGN === */
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: #ff8fa3; /* Warna badan amplop */
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3);
+}
+
+/* Lipatan Atas (Segitiga) */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 110px solid #ffccd5; /* Warna lipatan */
+  z-index: 3;
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+/* Badan Amplop (Efek Lipatan Dalam) */
+.envelope-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ff8fa3;
+  border-radius: 0 0 10px 10px;
+  z-index: 2;
+  /* Membuat efek bayangan lipatan samping */
+  clip-path: polygon(0 0, 150px 100px, 300px 0, 300px 200px, 0 200px);
+}
+
+.letter {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 270px;
+  height: 150px;
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  z-index: 1;
+  transition: transform 0.6s ease;
+  text-align: center;
+}
+
+.letter h3 {
+  color: #ff4d6d;
+  font-size: 16px;
+  margin: 0;
+}
+.letter p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Tombol Segel (Tepat di Tengah) */
+.seal-button {
+  position: absolute;
+  top: 90px; /* Diatur agar pas di ujung segitiga */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55px;
+  height: 55px;
+  background: white;
+  border: 3px solid #ff4d6d;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.seal-button:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Animasi Buka */
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open .letter {
+  transform: translate(-50%, -100px); /* Surat naik ke atas */
+}
+.love {
+  position: fixed;
+  font-size: 24px;
+  pointer-events: none;
+  animation: flyLove 3s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes flyLove {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-200px) scale(1.8);
+    opacity: 0;
+  }
+}
